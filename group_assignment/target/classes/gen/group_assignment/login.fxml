@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom right, #1e3a8a, #3b82f6);" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gen.group_assignment.controller.LoginController">
+
+    <VBox alignment="CENTER" spacing="30.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 40; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 15;" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="350.0" AnchorPane.rightAnchor="350.0" AnchorPane.topAnchor="100.0">
+        <VBox fx:id="loginBox" alignment="CENTER" spacing="25.0">
+            <!-- Header Section -->
+            <VBox alignment="CENTER" spacing="10.0">
+                <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="MATSEPE AIRLINES">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#00000020" offsetX="1.0" offsetY="1.0" radius="3.0" />
+                    </effect>
+                </Label>
+                <Label style="-fx-text-fill: #6b7280;" text="Reservation System">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+            </VBox>
+
+            <!-- Login Form -->
+            <VBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-pref-width: 300;">
+                <!-- Username Field -->
+                <VBox spacing="5.0">
+                    <Label style="-fx-text-fill: #374151; -fx-font-weight: bold;" text="Username" />
+                    <TextField fx:id="usernameField" promptText="Enter your username" style="-fx-background-color: #f9fafb; -fx-border-color: #d1d5db; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-height: 45; -fx-padding: 0 15; -fx-font-size: 14;" />
+                </VBox>
+
+                <!-- Password Field -->
+                <VBox spacing="5.0">
+                    <Label style="-fx-text-fill: #374151; -fx-font-weight: bold;" text="Password" />
+                    <PasswordField fx:id="passwordField" promptText="Enter your password" style="-fx-background-color: #f9fafb; -fx-border-color: #d1d5db; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-height: 45; -fx-padding: 0 15; -fx-font-size: 14;" />
+                </VBox>
+
+                <!-- Forgot Password Link -->
+                <HBox alignment="CENTER_RIGHT">
+                    <Button onAction="#handleForgotPassword" style="-fx-background-color: transparent; -fx-text-fill: #3b82f6; -fx-underline: true; -fx-cursor: hand; -fx-padding: 5;" text="Forgot Password?" />
+                </HBox>
+
+                <!-- Login Buttons -->
+                <VBox spacing="10.0" style="-fx-pref-width: 300;">
+                    <Button fx:id="loginButton" defaultButton="true" onAction="#handleLogin" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-pref-height: 45; -fx-font-size: 14;" text="Sign In" />
+                    <Button fx:id="cancelButton" onAction="#handleCancel" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-pref-height: 45; -fx-font-size: 14;" text="Cancel" />
+                </VBox>
+            </VBox>
+
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="5.0" />
+        </VBox>
+    </VBox>
+
+    <!-- Background Decoration -->
+    <Label style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" text="Welcome to MATSEPE Airline Reservation System" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="50.0" />
+    <Label style="-fx-text-fill: #bfdbfe; -fx-font-size: 12;" text="Secure Login Required" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="50.0" />
+
+</AnchorPane>

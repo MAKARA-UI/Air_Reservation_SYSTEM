@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane style="-fx-background-color: linear-gradient(to top left, #a8c0ff, #3f2b96);" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gen.group_assignment.controller.ReservationController">
+
+    <!-- TOP HEADER -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #003366;">
+            <MenuBar style="-fx-background-color: rgba(255,255,255,0.95);">
+                <menus>
+                    <Menu text="File">
+                        <items>
+                            <MenuItem onAction="#handleExit" text="Exit" />
+                        </items>
+                    </Menu>
+                    <Menu text="View">
+                        <items>
+                            <MenuItem onAction="#handleRefresh" text="Refresh" />
+                        </items>
+                    </Menu>
+                    <Menu text="Help">
+                        <items>
+                            <MenuItem text="About" />
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+
+            <Label alignment="CENTER" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold; -fx-padding: 15;" text="MATSEPE Airline - Flight Booking &amp; Reservation">
+                <effect>
+                    <DropShadow color="#000000a0" radius="10" />
+                </effect>
+            </Label>
+        </VBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <SplitPane dividerPositions="0.4">
+
+            <!-- LEFT: Form -->
+            <VBox spacing="25" style="-fx-padding: 30; -fx-background-color: #e0f2fe;">
+                <Label style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1e40af;" text="New Flight Reservation" />
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+                    <VBox spacing="20" style="-fx-padding: 30; -fx-background-color: #f8fafc; -fx-background-radius: 20;">
+                        <padding>
+                            <Insets bottom="30" left="40" right="40" top="20" />
+                        </padding>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Customer:" />
+                            <ComboBox fx:id="customerComboBox" prefWidth="320" promptText="Select Customer" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Flight:" />
+                            <ComboBox fx:id="flightComboBox" prefWidth="320" promptText="Select Flight" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Travel Date:" />
+                            <DatePicker fx:id="travelDateField" prefWidth="320" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Seat Class:" />
+                            <ComboBox fx:id="seatClassComboBox" prefWidth="320" promptText="Economy / Executive / Business / First" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Seat Type:" />
+                            <ComboBox fx:id="seatTypeComboBox" prefWidth="320" promptText="Window / Aisle / Middle" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Seat Number:" />
+                            <ComboBox fx:id="seatNumberComboBox" prefWidth="220" promptText="Choose seat" />
+                            <Label fx:id="availableSeatsLabel" style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="Select flight and date" />
+                        </HBox>
+
+                        <!-- CHANGED: Concession Type from ComboBox to Label -->
+                        <HBox alignment="CENTER_LEFT" spacing="20">
+                            <Label style="-fx-font-weight: bold; -fx-min-width: 140;" text="Concession Type:" />
+                            <Label fx:id="concessionTypeLabel" style="-fx-text-fill: #1e40af; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 320;" text="None" />
+                            <Label style="-fx-text-fill: #6b7280; -fx-font-size: 12;" text="(Auto-populated from customer)" />
+                        </HBox>
+
+                        <!-- Fare Summary -->
+                        <VBox spacing="15" style="-fx-background-color: #ecfeff; -fx-padding: 25; -fx-background-radius: 18; -fx-border-color: #99f6e4; -fx-border-width: 2;">
+                            <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #0d9488;" text="Fare Summary (Maluti)" />
+                            <Separator />
+                            <HBox alignment="CENTER_LEFT" spacing="30">
+                                <Label style="-fx-font-weight: bold; -fx-min-width: 100;" text="Base Fare:" />
+                                <Label fx:id="baseFareLabel" style="-fx-text-fill: #16a34a; -fx-font-weight: bold; -fx-font-size: 14;" text="M0.00" />
+                                <Label style="-fx-text-fill: #6b7280; -fx-font-size: 12;" text="(Auto-calculated from flight &amp; class)" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="30">
+                                <Label style="-fx-font-weight: bold; -fx-min-width: 100;" text="Discount:" />
+                                <Label fx:id="concessionAmountLabel" style="-fx-text-fill: #dc2626; -fx-font-size: 14;" text="M0.00" />
+                                <Label style="-fx-text-fill: #6b7280; -fx-font-size: 12;" text="(Auto-calculated from concession)" />
+                            </HBox>
+                            <Separator />
+                            <HBox alignment="CENTER_LEFT" spacing="30">
+                                <Label style="-fx-font-size: 20; -fx-font-weight: bold; -fx-min-width: 150;" text="FINAL FARE:" />
+                                <Label fx:id="finalFareLabel" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1e40af;" text="M0.00" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Buttons -->
+                <HBox alignment="CENTER" spacing="30">
+                    <Button fx:id="calculateFareButton" minWidth="-Infinity" onAction="#handleCalculateFare" style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 16 45; -fx-background-radius: 16;" text="Calculate Fare" />
+                    <Button fx:id="makeReservationButton" minWidth="-Infinity" onAction="#handleMakeReservation" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 16 55; -fx-background-radius: 16;" text="BOOK NOW" />
+                    <Button fx:id="clearButton" minWidth="-Infinity" onAction="#handleClearForm" style="-fx-background-color: #94a3b8; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 16 45; -fx-background-radius: 16;" text="Clear Form" />
+                </HBox>
+
+                <VBox alignment="CENTER" spacing="12">
+                    <ProgressIndicator fx:id="progressIndicator" visible="false" />
+                    <ProgressBar fx:id="progressBar" prefWidth="400" visible="false" />
+                    <Label fx:id="statusLabel" style="-fx-text-fill: #1e40af; -fx-font-weight: bold; -fx-font-size: 16;" text="Ready to book flights in Maluti (M)" />
+                </VBox>
+            </VBox>
+
+            <!-- RIGHT: Table -->
+            <VBox spacing="25" style="-fx-padding: 30; -fx-background-color: #0f172a;">
+                <Label style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #60a5fa;" text="All Reservations" />
+
+                <HBox spacing="15">
+                    <TextField fx:id="searchField" prefWidth="350" promptText="Search by PNR, Customer ID, Flight..." />
+                    <Button onAction="#handleSearch" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 30; -fx-background-radius: 12;" text="Search" />
+                    <Button onAction="#handleRefresh" style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 12;" text="Refresh" />
+                </HBox>
+
+                <TableView fx:id="reservationTable" prefHeight="580" style="-fx-background-color: transparent;">
+                    <columns>
+                        <TableColumn fx:id="pnrCol" prefWidth="130" text="PNR" />
+                        <TableColumn fx:id="customerCol" prefWidth="110" text="Customer ID" />
+                        <TableColumn fx:id="flightCol" prefWidth="110" text="Flight" />
+                        <TableColumn fx:id="classCol" prefWidth="100" text="Class" />
+                        <TableColumn fx:id="seatCol" prefWidth="80" text="Seat" />
+                        <TableColumn fx:id="dateCol" prefWidth="120" text="Date" />
+                        <TableColumn fx:id="fareCol" prefWidth="120" text="Fare (M)" />
+                        <TableColumn fx:id="statusCol" prefWidth="100" text="Status" />
+                    </columns>
+                </TableView>
+
+                <!-- Summary Box -->
+                <HBox alignment="CENTER" spacing="20" style="-fx-background-color: #1e293b; -fx-padding: 15; -fx-background-radius: 10;">
+                    <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Total Reservations:" />
+                    <Label style="-fx-text-fill: #60a5fa; -fx-font-weight: bold; -fx-font-size: 16;" text="{reservationTable.items.size()}" />
+                    <Rectangle fill="#475569" height="20" width="2" />
+                    <Label style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Currency: Maluti (M)" />
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- BOTTOM FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="30" style="-fx-background-color: #003366; -fx-padding: 20;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 14;" text="© 2025 MATSEPE Airlines • Lesotho • All fares in Maluti (M)" />
+            <Rectangle fill="#ffffff60" height="25" width="2" />
+            <Label fx:id="connectionStatus" style="-fx-text-fill: #10b981; -fx-font-weight: bold; -fx-font-size: 15;" text="Database: Checking..." />
+        </HBox>
+    </bottom>
+</BorderPane>
